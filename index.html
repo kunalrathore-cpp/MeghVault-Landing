@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#f2f7ff">
+    <meta name="description" content="A simple, organized home for your files. Store, manage, preview, and bring files from Google Drive, Google Photos, and GitHub together in MeghVault.">
+    <title>MeghVault — Your files, beautifully together.</title>
+    <link rel="icon" type="image/png" href="public/assets/logo/logo.png">
+    <link rel="preload" as="font" type="font/woff2" href="public/assets/fonts/inter-latin-variable.woff2" crossorigin>
+    <link rel="preload" as="image" href="public/assets/images/bg.png">
+    <link rel="stylesheet" href="styles/index.css">
+    <script src="public/assets/vendor/gsap/gsap.min.js" defer></script>
+    <script src="public/assets/vendor/gsap/ScrollTrigger.min.js" defer></script>
+    <script src="public/assets/vendor/gsap/ScrollSmoother.min.js" defer></script>
+    <script src="scripts/index.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main" data-scroll-target="main">Skip to content</a>
+    <div id="smooth-wrapper">
+      <div id="smooth-content">
+    <header class="site-header container">
+        <a class="brand" href="./" aria-label="MeghVault home">
+          <img src="public/assets/logo/logo.png" alt="" width="44" height="44">
+          <span>MeghVault</span>
+        </a>
+        <nav class="header-nav" id="primary-nav" aria-label="Main navigation">
+          <a href="#features" data-scroll-target="features">Features</a>
+          <a href="#how-it-works" data-scroll-target="how-it-works">How it works</a>
+        </nav>
+        <a class="button button-primary button-small" href="/signup">Get started</a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle navigation menu">
+          <span class="nav-toggle-lines" aria-hidden="true"><span></span><span></span><span></span></span>
+        </button>
+    </header>
+
+    <main id="main" tabindex="-1">
+      <div class="hero-shell">
+        <div class="container">
+        <section class="hero" aria-labelledby="hero-title">
+          <div class="hero-copy">
+            <p class="eyebrow">Your personal cloud</p>
+            <h1 id="hero-title">Your files,<br><span>beautifully together.</span></h1>
+            <p class="hero-description">A simple, organized home for your files. Store, manage, preview, and bring files from Google Drive, Google Photos, and GitHub—all in one place.</p>
+            <div class="hero-actions">
+              <a class="button button-primary" href="/signup">Get started free
+                <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+              </a>
+            </div>
+          </div>
+          <figure class="hero-artwork">
+            <img class="dashboard-image" src="public/assets/images/hero-dashboard.png" alt="MeghVault drive preview with organized folders, video, document and image files, an upload progress card, and a share link." width="1478" height="1064" fetchpriority="high" decoding="async">
+          </figure>
+        </section>
+
+        <section class="providers" aria-label="Supported import providers">
+          <p>Bring files from your favorite providers</p>
+          <ul class="provider-list">
+            <li><img src="public/assets/images/google-drive.svg" alt="" width="36" height="36"><span>Google Drive</span></li>
+            <li><img src="public/assets/images/google-photos.svg" alt="" width="38" height="38"><span>Google Photos</span></li>
+            <li><img src="public/assets/images/github.svg" alt="" width="36" height="36"><span>GitHub</span></li>
+          </ul>
+        </section>
+        </div>
+      </div>
+
+      <section class="features" id="features" aria-labelledby="features-title">
+        <div class="container">
+          <div class="section-heading">
+            <h2 id="features-title" tabindex="-1">Do more with your files</h2>
+            <p>All the essentials you need to keep your files organized, accessible, and easy to work with.</p>
+          </div>
+
+          <div class="features-grid">
+            <article class="feature-card feature-organize">
+              <span class="feature-icon feature-icon-folder" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h5l2 3h7a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z"/><path d="M3 8h18"/></svg>
+              </span>
+              <div class="feature-copy">
+                <h3>Organize</h3>
+                <p>Keep everything in order with folders, search, and simple file management.</p>
+              </div>
+              <img class="feature-art" src="public/assets/images/feature-organize.png" width="512" height="512" alt="" loading="lazy" decoding="async">
+            </article>
+
+            <article class="feature-card feature-preview feature-compact">
+              <span class="feature-icon feature-icon-preview" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><defs><linearGradient id="play-fill" x2="0" y2="1"><stop stop-color="#ae6dff"/><stop offset="1" stop-color="#7136e7"/></linearGradient></defs><circle cx="12" cy="12" r="10" fill="url(#play-fill)"/><path d="m10 7 7 5-7 5Z" fill="#e1caff"/></svg>
+              </span>
+              <div class="feature-copy">
+                <h3>Preview</h3>
+                <p>Open and preview your files instantly, like videos, images, and documents.</p>
+              </div>
+              <img class="feature-art" src="public/assets/images/feature-preview.png" width="320" height="240" alt="" loading="lazy" decoding="async">
+            </article>
+
+            <article class="feature-card feature-import feature-compact">
+              <span class="feature-icon feature-icon-import" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>
+              </span>
+              <div class="feature-copy">
+                <h3>Import</h3>
+                <p>Bring your existing files from Google Drive, Google Photos, or GitHub in a few clicks.</p>
+              </div>
+              <img class="feature-art" src="public/assets/images/feature-import.png" width="320" height="213" alt="" loading="lazy" decoding="async">
+            </article>
+
+            <article class="feature-card feature-share">
+              <span class="feature-icon feature-icon-share" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.5 6.8-4m-6.8 7 6.8 4"/></svg>
+              </span>
+              <div class="feature-copy">
+                <h3>Share</h3>
+                <p>Get a secure link and share files easily with others.</p>
+              </div>
+              <img class="feature-art" src="public/assets/images/feature-share.png" width="288" height="263" alt="" loading="lazy" decoding="async">
+            </article>
+          </div>
+        </div>
+      </section>
+      <section class="cloud-import" id="how-it-works" aria-labelledby="cloud-import-title">
+        <div class="container">
+          <div class="cloud-import-grid">
+            <div class="cloud-import-copy">
+              <p class="eyebrow">Cloud import</p>
+              <h2 id="cloud-import-title" tabindex="-1">Bring your existing<br>files to <span>MeghVault.</span></h2>
+              <p class="cloud-import-description">Easily import <strong>your files and folders</strong> from <strong>Google Drive, Google Photos, or GitHub</strong> and keep everything in one organized space.</p>
+
+              <ol class="import-steps" aria-label="How cloud import works">
+                <li class="import-step">
+                  <span class="import-step-icon" aria-hidden="true"><img src="public/assets/images/google-drive.svg" width="24" height="24" alt=""></span>
+                  <div><h3>Choose a provider</h3><p>Google Drive, Google Photos, or GitHub</p></div>
+                  <svg class="step-arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 12h12m-5-5 5 5-5 5"/></svg>
+                </li>
+                <li class="import-step">
+                  <span class="import-step-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#0562ff" stroke-width="1.7" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h5l2 3h7a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z" fill="#3da1ff"/><path d="M3 8h18"/></svg></span>
+                  <div><h3>Pick what to import</h3><p>Select the files and folders you need</p></div>
+                  <svg class="step-arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 12h12m-5-5 5 5-5 5"/></svg>
+                </li>
+                <li class="import-step">
+                  <span class="import-step-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#0873ff"/><path d="m7 12 3.25 3.25L17 8.5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                  <div><h3>Access in MeghVault</h3><p>Your files, organized and ready to use</p></div>
+                </li>
+              </ol>
+            </div>
+
+            <div class="import-preview">
+              <!-- Provider selection is interactive; importing is not connected yet. -->
+              <div class="import-window">
+                <div class="import-window-header">
+                  <span class="import-cloud-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18H5a4 4 0 0 1-.4-8A7 7 0 0 1 18 8a5 5 0 0 1 0 10H7Z"/><circle cx="12" cy="12" r="2.5"/></svg></span>
+                  <div class="import-window-heading"><p>Import from cloud</p><span>Bring your files into MeghVault from a connected provider.</span></div>
+                  <span class="import-preview-close" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="m7 7 10 10M17 7 7 17"/></svg></span>
+                </div>
+                <fieldset class="import-provider-list">
+                  <legend class="visually-hidden">Choose a cloud provider</legend>
+                  <label class="import-provider">
+                    <input class="preview-radio" type="radio" name="import-provider" value="google-drive" aria-labelledby="provider-drive-name" aria-describedby="provider-drive-description" checked>
+                    <img src="public/assets/images/google-drive.svg" width="24" height="24" alt="">
+                    <span><strong id="provider-drive-name">Google Drive</strong><span class="import-provider-description" id="provider-drive-description">Import files and folders from your Google Drive.</span></span>
+                  </label>
+                  <label class="import-provider">
+                    <input class="preview-radio" type="radio" name="import-provider" value="google-photos" aria-labelledby="provider-photos-name" aria-describedby="provider-photos-description">
+                    <img src="public/assets/images/google-photos.svg" width="24" height="24" alt="">
+                    <span><strong id="provider-photos-name">Google Photos</strong><span class="import-provider-description" id="provider-photos-description">Import photos and videos from your Google Photos.</span></span>
+                  </label>
+                  <label class="import-provider">
+                    <input class="preview-radio" type="radio" name="import-provider" value="github" aria-labelledby="provider-github-name" aria-describedby="provider-github-description">
+                    <img src="public/assets/images/github.svg" width="24" height="24" alt="">
+                    <span><strong id="provider-github-name">GitHub</strong><span class="import-provider-description" id="provider-github-description">Import a repository from GitHub.</span></span>
+                  </label>
+                </fieldset>
+                <span class="import-preview-continue">Continue</span>
+              </div>
+            </div>
+          </div>
+
+          <section class="free-plan" aria-labelledby="free-plan-title">
+            <div class="free-plan-art"><img src="public/assets/images/free-plan-folders.png" width="448" height="336" alt="" loading="lazy" decoding="async"></div>
+            <div class="free-plan-copy">
+              <h3 id="free-plan-title">Free plan</h3>
+              <p>Get started with 500 MiB of storage,<br class="plan-line-break"> completely free. No credit card required.</p>
+            </div>
+            <div class="storage-badge">
+              <span class="storage-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><ellipse cx="12" cy="5" rx="8" ry="3.5"/><path d="M4 5v6c0 2 3.6 3.5 8 3.5s8-1.5 8-3.5V5M4 11v6c0 2 3.6 3.5 8 3.5s8-1.5 8-3.5v-6"/></svg></span>
+              <div><strong>500 MiB</strong><span>Storage</span></div>
+            </div>
+          </section>
+        </div>
+      </section>
+      <section class="closing-section" aria-labelledby="closing-title">
+        <div class="container">
+          <div class="closing-card">
+            <h2 id="closing-title">Ready to bring your files together?</h2>
+            <p>Create your free MeghVault account and get 500 MiB of storage today.</p>
+            <a class="button button-cta" href="/signup">Get started free
+              <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div class="footer-brand">
+          <a class="footer-brand-link" href="./" aria-label="MeghVault home">
+            <img src="public/assets/logo/logo.png" width="32" height="32" alt="">
+            <span>MeghVault</span>
+          </a>
+          <p>A personal cloud storage for your important files.</p>
+        </div>
+        <nav class="footer-nav" aria-labelledby="footer-product-title">
+          <h2 id="footer-product-title">Product</h2>
+          <a href="#features" data-scroll-target="features">Features</a>
+          <a href="#how-it-works" data-scroll-target="how-it-works">How it works</a>
+        </nav>
+        <nav class="footer-nav" aria-labelledby="footer-legal-title">
+          <h2 id="footer-legal-title">Legal</h2>
+          <!-- Replace these paths with the published legal pages when available. -->
+          <a href="/privacy">Privacy Policy</a>
+          <a href="/terms">Terms of Service</a>
+        </nav>
+        <div class="footer-socials" aria-label="Social profiles">
+          <a class="footer-social" href="https://github.com/kunalrathore-cpp" aria-label="GitHub profile" target="_blank" rel="noopener noreferrer"><img src="public/assets/images/github.svg" width="20" height="20" alt=""></a>
+          <a class="footer-social" href="https://www.linkedin.com/in/kunal-rathore-9146a8362/" aria-label="LinkedIn profile" target="_blank" rel="noopener noreferrer"><img src="public/assets/images/linkedin.svg" width="20" height="20" alt=""></a>
+        </div>
+      </div>
+    </footer>
+      </div>
+    </div>
+  </body>
+</html>
