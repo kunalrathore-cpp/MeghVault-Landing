@@ -12,8 +12,19 @@
 
     <link rel="icon" type="image/png" href="public/assets/logo/logo.png">
     <link rel="preload" as="font" type="font/woff2" href="public/assets/fonts/inter-latin-variable.woff2" crossorigin>
-    <link rel="preload" as="image" href="public/assets/images/bg.webp">
-    <link rel="stylesheet" href="styles/index.css">
+    <link
+      rel="preload"
+      as="image"
+      imagesrcset="public/assets/images/hero-dashboard-760.webp 760w, public/assets/images/hero-dashboard.webp 1478w"
+      imagesizes="(max-width: 860px) 92vw, 56vw"
+      fetchpriority="high"
+    >
+    <link rel="stylesheet" href="styles/base.css">
+    <link rel="stylesheet" href="styles/header.css">
+    <link rel="stylesheet" href="styles/hero.css">
+    <link rel="stylesheet" href="styles/features.css">
+    <link rel="stylesheet" href="styles/cloud-import.css">
+    <link rel="stylesheet" href="styles/footer.css">
 
     <!-- Vendor: GSAP Core, ScrollTrigger, and ScrollSmoother -->
     <script src="public/assets/vendor/gsap/gsap.min.js" defer></script>
@@ -37,7 +48,7 @@
         <!-- ========== Header & Navigation ========== -->
         <header class="site-header container">
           <a class="brand" href="./" aria-label="MeghVault home">
-            <img src="public/assets/logo/logo.png" alt="" width="44" height="44">
+            <img src="public/assets/logo/logo-96.webp" alt="" width="44" height="44">
             <span>MeghVault</span>
           </a>
 
@@ -101,12 +112,14 @@
                 <figure class="hero-artwork">
                   <img
                     class="dashboard-image"
-                    src="public/assets/images/hero-dashboard.png"
+                    src="public/assets/images/hero-dashboard.webp"
+                    srcset="public/assets/images/hero-dashboard-760.webp 760w, public/assets/images/hero-dashboard.webp 1478w"
+                    sizes="(max-width: 860px) 92vw, 56vw"
                     alt="MeghVault drive preview with organized folders, video, document and image files, an upload progress card, and a share link."
                     width="1478"
                     height="1064"
                     fetchpriority="high"
-                    decoding="async"
+                    decoding="sync"
                   >
                 </figure>
               </section>
@@ -166,7 +179,7 @@
                   </div>
                   <img
                     class="feature-art"
-                    src="public/assets/images/feature-organize.png"
+                    src="public/assets/images/feature-organize.webp"
                     width="512"
                     height="512"
                     alt=""
@@ -194,7 +207,7 @@
                   </div>
                   <img
                     class="feature-art"
-                    src="public/assets/images/feature-preview.png"
+                    src="public/assets/images/feature-preview.webp"
                     width="320"
                     height="240"
                     alt=""
@@ -222,7 +235,7 @@
                   </div>
                   <img
                     class="feature-art"
-                    src="public/assets/images/feature-import.png"
+                    src="public/assets/images/feature-import.webp"
                     width="320"
                     height="213"
                     alt=""
@@ -253,7 +266,7 @@
                   </div>
                   <img
                     class="feature-art"
-                    src="public/assets/images/feature-share.png"
+                    src="public/assets/images/feature-share.webp"
                     width="288"
                     height="263"
                     alt=""
@@ -506,7 +519,7 @@
               <section class="free-plan" aria-labelledby="free-plan-title">
                 <div class="free-plan-art">
                   <img
-                    src="public/assets/images/free-plan-folders.png"
+                    src="public/assets/images/free-plan-folders.webp"
                     width="448"
                     height="336"
                     alt=""
@@ -572,7 +585,7 @@
           <div class="container footer-grid">
             <div class="footer-brand">
               <a class="footer-brand-link" href="./" aria-label="MeghVault home">
-                <img src="public/assets/logo/logo.png" width="32" height="32" alt="">
+                <img src="public/assets/logo/logo-96.webp" width="32" height="32" alt="">
                 <span>MeghVault</span>
               </a>
               <p>A personal cloud storage for your important files.</p>

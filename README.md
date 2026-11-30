@@ -13,7 +13,7 @@
 
 ## Highlights & Interactive Features
 
-- **Zero-Build Static Architecture:** Plain HTML, modular CSS (`@import` partials), and modular vanilla JavaScript with no bundler or runtime CDN dependencies.
+- **Zero-Build Static Architecture:** Plain HTML, parallel modular CSS stylesheets, and modular vanilla JavaScript with no bundler or runtime CDN dependencies.
 - **GSAP Smooth Scrolling & Motion:** Locally bundled **GSAP 3.15.1** (`gsap.min.js`, `ScrollTrigger.min.js`, `ScrollSmoother.min.js`) powering smooth scrolling, `power3.inOut` section/top glides, scrubbed depth parallax, 3D pointer tilt on the hero dashboard preview, ambient floats, and staggered scroll reveals.
 - **Responsive Header & Mobile Hamburger Menu:** Three-column centered navigation on desktop that collapses into a single-row bar with a frosted-glass dropdown drawer at `<= 760px`, supporting keyboard focus, `Escape` dismissal, outside click close, and resize cleanup.
 - **Playable Features Bento Grid:** Interactive **Organize**, **Preview**, **Import**, and **Share** cards with hover lifts and tactile click micro-animations.
@@ -32,7 +32,6 @@ MeghVault-Landing/
 ├── index.html
 ├── README.md
 ├── styles/
-│   ├── index.css             # Entrypoint importing modular section styles
 │   ├── base.css              # Font face, CSS tokens, resets, shared buttons & layout
 │   ├── header.css            # Top bar, brand mark, desktop nav & mobile drawer
 │   ├── hero.css              # Hero layout, 3D dashboard figure & provider strip
@@ -68,14 +67,6 @@ Because all styles, fonts, images, and GSAP vendor scripts are bundled locally:
   - VS Code **Live Server** (`index.html`)
   - `npx serve .`
   - `python -m http.server 4173`
-
----
-
-## Pending Integrations
-
-- `/signup` — Placeholder call-to-action route for account creation.
-- `/privacy` and `/terms` — Placeholder footer routes for published legal pages.
-- **Cloud Import Backend:** The Cloud Import preview (`Continue`, `Back`, item selection, and progress bar) runs as a client-side simulation; OAuth provider authentication and live transfers are not wired yet.
 
 ---
 

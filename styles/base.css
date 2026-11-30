@@ -72,9 +72,8 @@ body::before {
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  background: var(--color-page) url("../public/assets/images/bg.webp") center top / cover no-repeat;
+  background: var(--color-page) url("../public/assets/images/bg-desktop.webp") center top / cover no-repeat;
   transform: translateZ(0);
-  will-change: transform;
 }
 
 a {
@@ -195,6 +194,10 @@ a {
   :root {
     --gutter: 1.5rem;
     --header-height: 5rem;
+  }
+
+  body::before {
+    background-image: url("../public/assets/images/bg-mobile.webp");
   }
 }
 

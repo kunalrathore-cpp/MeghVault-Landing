@@ -3,33 +3,29 @@
   const app = (window.MeghVault = window.MeghVault || {});
 
   function initHeroAnimations(gsap) {
+    // Animate only transforms on above-the-fold LCP elements so first paint/LCP are never delayed.
     gsap.from('.site-header .brand, .site-header .header-nav a, .site-header > .button', {
-      y: -14,
-      autoAlpha: 0,
-      duration: 0.65,
-      stagger: 0.06,
-      ease: 'power3.out',
-      clearProps: 'transform,opacity,visibility',
+      y: -8,
+      duration: 0.5,
+      stagger: 0.05,
+      ease: 'power2.out',
+      clearProps: 'transform',
     });
 
     gsap.from('.hero-copy .eyebrow, .hero-copy h1, .hero-description, .hero-actions', {
-      y: 34,
-      autoAlpha: 0,
-      duration: 0.85,
-      delay: 0.08,
-      stagger: 0.1,
+      y: 20,
+      duration: 0.65,
+      stagger: 0.07,
       ease: 'power3.out',
-      clearProps: 'transform,opacity,visibility',
+      clearProps: 'transform',
     });
 
     gsap.from('.hero-artwork', {
-      y: 42,
-      scale: 0.94,
-      autoAlpha: 0,
-      duration: 1.0,
-      delay: 0.16,
+      y: 22,
+      scale: 0.975,
+      duration: 0.75,
       ease: 'power3.out',
-      clearProps: 'transform,opacity,visibility',
+      clearProps: 'transform',
     });
 
     gsap.to('.hero-artwork', {
@@ -112,23 +108,21 @@
     );
   }
 
-  function initFeatureCards(gsap, ScrollTrigger, fold) {
-    const heading = document.querySelector('.features .section-heading');
-    if (heading && heading.getBoundingClientRect().top >= fold) {
-      gsap.from(heading, {
+  function initFeatureCards(gsap, ScrollTrigger, layout) {
+    if (layout.featuresHeadingBelow && layout.featuresHeading) {
+      gsap.from(layout.featuresHeading, {
         y: 36,
         autoAlpha: 0,
         duration: 0.85,
         ease: 'power3.out',
         clearProps: 'transform,opacity,visibility',
-        scrollTrigger: { trigger: heading, start: 'top 90%', once: true },
+        scrollTrigger: { trigger: layout.featuresHeading, start: 'top 90%', once: true },
       });
     }
 
-    const cards = gsap.utils.toArray('.feature-card').filter((el) => el.getBoundingClientRect().top >= fold);
-    if (cards.length) {
-      gsap.set(cards, { autoAlpha: 0, y: 48, scale: 0.94, willChange: 'opacity, transform' });
-      ScrollTrigger.batch(cards, {
+    if (layout.featureCardsBelow.length) {
+      gsap.set(layout.featureCardsBelow, { autoAlpha: 0, y: 48, scale: 0.94 });
+      ScrollTrigger.batch(layout.featureCardsBelow, {
         start: 'top 90%',
         once: true,
         onEnter: (batch) => {
@@ -140,7 +134,7 @@
             ease: 'power3.out',
             stagger: 0.12,
             overwrite: true,
-            clearProps: 'transform,willChange,opacity,visibility',
+            clearProps: 'transform,opacity,visibility',
           });
         },
       });
@@ -179,27 +173,24 @@
     });
   }
 
-  function initSectionReveals(gsap, ScrollTrigger, fold) {
-    const providersEl = document.querySelector('.providers');
-    if (providersEl) {
-      if (providersEl.getBoundingClientRect().top < window.innerHeight * 0.96) {
-        gsap.from('.providers', { y: 24, autoAlpha: 0, duration: 0.8, delay: 0.32, ease: 'power3.out', clearProps: 'transform,opacity,visibility' });
-        gsap.from('.provider-list li', { y: 14, autoAlpha: 0, duration: 0.65, delay: 0.44, stagger: 0.08, ease: 'power2.out', clearProps: 'transform,opacity,visibility' });
+  function initSectionReveals(gsap, ScrollTrigger, layout) {
+    if (layout.providers) {
+      if (!layout.providersBelow) {
+        gsap.from('.providers', { y: 16, duration: 0.65, delay: 0.12, ease: 'power3.out', clearProps: 'transform' });
       } else {
-        gsap.from('.providers', {
+        gsap.from(layout.providers, {
           y: 36,
           autoAlpha: 0,
           duration: 0.85,
           ease: 'power3.out',
           clearProps: 'transform,opacity,visibility',
-          scrollTrigger: { trigger: '.providers', start: 'top 90%', once: true },
+          scrollTrigger: { trigger: layout.providers, start: 'top 90%', once: true },
         });
       }
     }
 
-    const cloudCopy = document.querySelector('.cloud-import-copy');
-    if (cloudCopy && cloudCopy.getBoundingClientRect().top >= fold) {
-      gsap.from(cloudCopy, {
+    if (layout.cloudCopyBelow && layout.cloudCopy) {
+      gsap.from(layout.cloudCopy, {
         x: -36,
         autoAlpha: 0,
         duration: 0.9,
@@ -219,9 +210,8 @@
       });
     }
 
-    const importPreviewEl = document.querySelector('.import-preview');
-    if (importPreviewEl && importPreviewEl.getBoundingClientRect().top >= fold) {
-      gsap.from(importPreviewEl, {
+    if (layout.importPreviewBelow && layout.importPreview) {
+      gsap.from(layout.importPreview, {
         x: 36,
         scale: 0.96,
         autoAlpha: 0,
@@ -232,48 +222,73 @@
       });
     }
 
+    // Scope continuous ambient floats so they pause whenever offscreen.
     const cloudBadgeSvg = document.querySelector('.import-cloud-icon svg');
     if (cloudBadgeSvg) {
-      gsap.to(cloudBadgeSvg, { y: -2.5, duration: 2.2, repeat: -1, yoyo: true, ease: 'sine.inOut' });
+      gsap.to(cloudBadgeSvg, {
+        y: -2.5,
+        duration: 2.2,
+        repeat: -1,
+        yoyo: true,
+        ease: 'sine.inOut',
+        scrollTrigger: {
+          trigger: '.import-window',
+          start: 'top bottom',
+          end: 'bottom top',
+          toggleActions: 'play pause resume pause',
+        },
+      });
     }
 
-    const freePlan = document.querySelector('.free-plan');
     const freePlanImg = document.querySelector('.free-plan-art img');
     const storageIcon = document.querySelector('.storage-icon');
     const storageValueEl = document.querySelector('[data-storage-value]');
 
-    if (freePlanImg) {
-      gsap.to(freePlanImg, { y: -7, rotation: 1.2, duration: 2.8, repeat: -1, yoyo: true, ease: 'sine.inOut' });
+    if (freePlanImg && layout.freePlan) {
+      gsap.to(freePlanImg, {
+        y: -7,
+        rotation: 1.2,
+        duration: 2.8,
+        repeat: -1,
+        yoyo: true,
+        ease: 'sine.inOut',
+        scrollTrigger: {
+          trigger: layout.freePlan,
+          start: 'top bottom',
+          end: 'bottom top',
+          toggleActions: 'play pause resume pause',
+        },
+      });
     }
 
-    if (freePlan) {
+    if (layout.freePlan) {
       if (app.dom?.finePointer.matches && freePlanImg) {
-        freePlan.addEventListener('pointerenter', () => {
+        layout.freePlan.addEventListener('pointerenter', () => {
           gsap.to(freePlanImg, { scale: 1.06, duration: 0.3, ease: 'back.out(2)' });
           if (storageIcon) gsap.to(storageIcon, { scale: 1.1, duration: 0.3, ease: 'back.out(2)' });
         });
-        freePlan.addEventListener('pointerleave', () => {
+        layout.freePlan.addEventListener('pointerleave', () => {
           gsap.to(freePlanImg, { scale: 1, duration: 0.3, ease: 'power2.out' });
           if (storageIcon) gsap.to(storageIcon, { scale: 1, duration: 0.25, ease: 'power2.out' });
         });
       }
 
-      if (freePlan.getBoundingClientRect().top >= fold) {
-        gsap.from(freePlan, {
+      if (layout.freePlanBelow) {
+        gsap.from(layout.freePlan, {
           y: 36,
           scale: 0.96,
           autoAlpha: 0,
           duration: 0.9,
           ease: 'power3.out',
           clearProps: 'transform,opacity,visibility',
-          scrollTrigger: { trigger: freePlan, start: 'top 90%', once: true },
+          scrollTrigger: { trigger: layout.freePlan, start: 'top 90%', once: true },
         });
       }
 
       if (storageValueEl) {
         const counter = { val: 0 };
         ScrollTrigger.create({
-          trigger: freePlan,
+          trigger: layout.freePlan,
           start: 'top 90%',
           once: true,
           onEnter: () => {
@@ -294,8 +309,7 @@
     }
 
     const closingSection = document.querySelector('.closing-section');
-    const closingCard = document.querySelector('.closing-card');
-    if (closingSection && closingCard) {
+    if (closingSection && layout.closingCard) {
       gsap.fromTo(
         closingSection,
         { y: 14 },
@@ -311,41 +325,74 @@
         },
       );
 
-      if (closingCard.getBoundingClientRect().top >= fold) {
-        gsap.from(closingCard, {
+      if (layout.closingBelow) {
+        gsap.from(layout.closingCard, {
           y: 40,
           scale: 0.95,
           autoAlpha: 0,
           duration: 0.9,
           ease: 'power3.out',
           clearProps: 'transform,opacity,visibility',
-          scrollTrigger: { trigger: closingCard, start: 'top 90%', once: true },
+          scrollTrigger: { trigger: layout.closingCard, start: 'top 90%', once: true },
         });
       }
     }
 
-    const footer = document.querySelector('.site-footer');
-    if (footer && footer.getBoundingClientRect().top >= fold) {
-      gsap.from(footer, {
+    if (layout.footerBelow && layout.footer) {
+      gsap.from(layout.footer, {
         y: 24,
         autoAlpha: 0,
         duration: 0.75,
         ease: 'power2.out',
         clearProps: 'transform,opacity,visibility',
-        scrollTrigger: { trigger: footer, start: 'top 94%', once: true },
+        scrollTrigger: { trigger: layout.footer, start: 'top 94%', once: true },
       });
     }
+  }
+
+  function measureBelowFoldLayout() {
+    const fold = window.innerHeight * 0.95;
+    const isBelow = (el) => Boolean(el) && el.getBoundingClientRect().top >= fold;
+
+    const providers = document.querySelector('.providers');
+    const featuresHeading = document.querySelector('.features .section-heading');
+    const featureCards = [...document.querySelectorAll('.feature-card')];
+    const cloudCopy = document.querySelector('.cloud-import-copy');
+    const importPreview = document.querySelector('.import-preview');
+    const freePlan = document.querySelector('.free-plan');
+    const closingCard = document.querySelector('.closing-card');
+    const footer = document.querySelector('.site-footer');
+
+    return {
+      providers,
+      providersBelow: isBelow(providers),
+      featuresHeading,
+      featuresHeadingBelow: isBelow(featuresHeading),
+      featureCardsBelow: featureCards.filter(isBelow),
+      cloudCopy,
+      cloudCopyBelow: isBelow(cloudCopy),
+      importPreview,
+      importPreviewBelow: isBelow(importPreview),
+      freePlan,
+      freePlanBelow: isBelow(freePlan),
+      closingCard,
+      closingBelow: isBelow(closingCard),
+      footer,
+      footerBelow: isBelow(footer),
+    };
   }
 
   function init() {
     if (!window.gsap || typeof window.ScrollTrigger !== 'function') return;
     const { gsap, ScrollTrigger } = window;
-    const fold = window.innerHeight * 0.95;
+
+    // Batch all geometry reads before GSAP applies any inline transforms.
+    const layout = measureBelowFoldLayout();
 
     initHeroAnimations(gsap);
     initPointerMicroInteractions(gsap);
-    initFeatureCards(gsap, ScrollTrigger, fold);
-    initSectionReveals(gsap, ScrollTrigger, fold);
+    initFeatureCards(gsap, ScrollTrigger, layout);
+    initSectionReveals(gsap, ScrollTrigger, layout);
   }
 
   app.animations = {
