@@ -47,9 +47,12 @@
 }
 
 .import-steps {
+  --step-gap: clamp(2rem, 2.65vw, 2.5rem);
+  --step-icon-size: clamp(2.25rem, 3.5vw, 3.125rem);
+  --step-arrow-size: 1.25rem;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1rem;
+  gap: var(--step-gap);
   padding: 0;
   margin: clamp(1.25rem, 2vw, 1.75rem) 0 0;
   list-style: none;
@@ -58,9 +61,9 @@
 .import-step {
   position: relative;
   display: grid;
-  grid-template-columns: clamp(2.25rem, 3.5vw, 3.125rem) minmax(0, 1fr);
+  grid-template-columns: var(--step-icon-size) minmax(0, 1fr);
   align-items: start;
-  gap: .625rem;
+  gap: .75rem;
   opacity: .72;
   transition: opacity .25s ease;
 }
@@ -118,11 +121,11 @@
 
 .step-arrow {
   position: absolute;
-  inset-inline-end: -1.125rem;
-  inset-block-start: .75rem;
-  width: 1.25rem;
-  height: 1.25rem;
-  padding: .125rem;
+  inset-inline-end: calc((var(--step-gap) + var(--step-arrow-size)) / -2);
+  inset-block-start: calc((var(--step-icon-size) - var(--step-arrow-size)) / 2);
+  width: var(--step-arrow-size);
+  height: var(--step-arrow-size);
+  padding: .1875rem;
   color: #7899c6;
   border-radius: 50%;
   background: #ffffffb0;
@@ -522,6 +525,7 @@
 .free-plan-art {
   display: grid;
   place-items: center;
+  align-content: center;
   align-self: center;
   height: clamp(5rem, 7.8vw, 7rem);
   border-inline-end: 1px solid #b7cdeb;
@@ -752,14 +756,14 @@
   }
 
   .import-steps {
+    --step-gap: 2rem;
+    --step-icon-size: 2.5rem;
     grid-template-columns: minmax(0, 1fr);
-    gap: 1.5rem;
     max-width: 19rem;
     margin-inline: auto;
   }
 
   .import-step {
-    grid-template-columns: 2.5rem minmax(0, 1fr);
     gap: 1rem;
   }
 
@@ -774,8 +778,8 @@
 
   .step-arrow {
     inset-inline-end: auto;
-    inset-inline-start: .625rem;
-    inset-block-start: calc(100% + .125rem);
+    inset-inline-start: calc((var(--step-icon-size) - var(--step-arrow-size)) / 2);
+    inset-block-start: calc(100% + (var(--step-gap) - var(--step-arrow-size)) / 2);
     transform: rotate(90deg);
   }
 

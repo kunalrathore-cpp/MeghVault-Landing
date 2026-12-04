@@ -1,4 +1,4 @@
-/* Site header, brand mark, desktop navigation, and responsive mobile hamburger drawer. */
+/* Site header, brand mark, desktop navigation, theme toggle, and mobile hamburger drawer. */
 .site-header {
   position: absolute;
   inset-block-start: 0;
@@ -15,8 +15,11 @@
   justify-self: start;
 }
 
-.site-header > .button {
+.header-actions {
   justify-self: end;
+  display: flex;
+  align-items: center;
+  gap: .625rem;
 }
 
 .brand {
@@ -46,6 +49,39 @@
 .header-nav a {
   padding-block: .75rem;
   white-space: nowrap;
+}
+
+.theme-toggle {
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: clamp(2.125rem, 3.05vw, 2.75rem);
+  height: clamp(2.125rem, 3.05vw, 2.75rem);
+  padding: 0;
+  border: 1px solid #ffffffeb;
+  border-radius: 14px;
+  color: var(--color-ink);
+  background: linear-gradient(145deg, #ffffffde, #eef5ff9e);
+  box-shadow: 0 6px 16px #335cbb14, inset 0 1px 0 #ffffff;
+  cursor: pointer;
+  transition: background .18s ease, box-shadow .18s ease, border-color .18s ease, color .18s ease;
+}
+
+.theme-toggle svg {
+  width: 1.15rem;
+  height: 1.15rem;
+}
+
+.theme-icon-sun {
+  display: none;
+}
+
+[data-theme="dark"] .theme-icon-moon {
+  display: none;
+}
+
+[data-theme="dark"] .theme-icon-sun {
+  display: block;
 }
 
 .nav-toggle {
@@ -82,6 +118,7 @@
     color: var(--color-blue);
   }
 
+  .theme-toggle:hover,
   .nav-toggle:hover {
     background: #ffffff;
     box-shadow: 0 8px 18px #335cbb21, inset 0 1px 0 #ffffff;
@@ -89,10 +126,15 @@
 }
 
 @media (max-width: 860px) {
-  .site-header > .button {
+  .header-actions > .button {
     min-height: 2.75rem;
     padding: .75rem 1rem;
     font-size: .875rem;
+  }
+
+  .theme-toggle {
+    width: 2.75rem;
+    height: 2.75rem;
   }
 
   .brand {
@@ -106,15 +148,18 @@
 
 @media (max-width: 760px) {
   .site-header {
-    grid-template-columns: minmax(0, 1fr) auto auto;
+    grid-template-columns: minmax(0, 1fr) auto;
     gap: .5rem;
     padding-block: .625rem;
+  }
+
+  .header-actions {
+    gap: .5rem;
   }
 
   .nav-toggle {
     display: inline-grid;
     place-items: center;
-    justify-self: end;
   }
 
   .site-header.is-nav-open .nav-toggle-lines span:first-child {
@@ -136,6 +181,7 @@
     inset-inline: 0;
     z-index: 6;
     display: grid;
+    justify-content: stretch;
     gap: .25rem;
     padding: .625rem;
     border: 1px solid #ffffff;
@@ -162,6 +208,8 @@
   .header-nav a {
     display: flex;
     align-items: center;
+    justify-content: center;
+    width: 100%;
     min-height: 2.875rem;
     padding: .625rem 1rem;
     border-radius: 14px;
@@ -176,23 +224,28 @@
   }
 }
 
-@media (max-width: 430px) {
+@media (max-width: 500px) {
   .site-header .brand {
-    font-size: 1.3125rem;
-    gap: .5rem;
+    font-size: 1.25rem;
+    gap: .45rem;
   }
 
   .site-header .brand img {
     width: 2.25rem;
   }
 
-  .site-header > .button {
+  .header-actions {
+    gap: .4rem;
+  }
+
+  .header-actions > .button {
     min-height: 2.5rem;
-    padding: .5rem .875rem;
+    padding: .5rem .825rem;
     font-size: .8125rem;
     border-radius: 13px;
   }
 
+  .theme-toggle,
   .nav-toggle {
     width: 2.5rem;
     height: 2.5rem;
@@ -203,26 +256,37 @@
 @media (max-width: 360px) {
   .site-header .brand {
     font-size: 1.125rem;
-    gap: .45rem;
+    gap: .4rem;
   }
 
   .site-header .brand img {
     width: 2rem;
   }
 
-  .site-header > .button {
+  .header-actions {
+    gap: .35rem;
+  }
+
+  .header-actions > .button {
     min-height: 2.375rem;
-    padding: .45rem .75rem;
+    padding: .45rem .72rem;
     font-size: .75rem;
   }
 
+  .theme-toggle,
   .nav-toggle {
     width: 2.375rem;
     height: 2.375rem;
   }
+
+  .theme-toggle svg {
+    width: 1rem;
+    height: 1rem;
+  }
 }
 
 @media (forced-colors: active) {
+  .theme-toggle,
   .nav-toggle,
   .header-nav {
     border: 1px solid ButtonText;

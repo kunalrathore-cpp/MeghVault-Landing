@@ -4,7 +4,7 @@
 
   function initHeroAnimations(gsap) {
     // Animate only transforms on above-the-fold LCP elements so first paint/LCP are never delayed.
-    gsap.from('.site-header .brand, .site-header .header-nav a, .site-header > .button', {
+    gsap.from('.site-header .brand, .site-header .header-nav a, .site-header .header-actions > *', {
       y: -8,
       duration: 0.5,
       stagger: 0.05,

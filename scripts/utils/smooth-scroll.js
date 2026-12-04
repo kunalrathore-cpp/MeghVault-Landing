@@ -1,14 +1,20 @@
-/* GSAP ScrollSmoother initialization and smooth power3.inOut anchor scrolling. */
+/* GSAP ScrollSmoother initialization and jitter-free anchor scrolling. */
 (() => {
   const app = (window.MeghVault = window.MeghVault || {});
 
   let smoother = null;
-  let navScrollTween = null;
+  let pendingOnArrive = null;
+  let suppressFocusScroll = false;
 
-  function cancelNavScroll() {
-    if (!navScrollTween) return;
-    navScrollTween.kill();
-    navScrollTween = null;
+  function clearPendingArrive() {
+    pendingOnArrive = null;
+  }
+
+  function flushPendingArrive() {
+    if (!pendingOnArrive) return;
+    const callback = pendingOnArrive;
+    pendingOnArrive = null;
+    callback();
   }
 
   function init() {
@@ -28,14 +34,17 @@
     smoother = ScrollSmoother.create({
       wrapper: '#smooth-wrapper',
       content: '#smooth-content',
-      smooth: 1.5,
-      smoothTouch: 0.1,
-      effects: true,
+      smooth: 0.85,
+      smoothTouch: 0,
+      ease: 'power3.out',
+      effects: false,
       ignoreMobileResize: true,
+      onFocusIn: () => !suppressFocusScroll,
+      onStop: flushPendingArrive,
     });
 
-    window.addEventListener('wheel', cancelNavScroll, { passive: true });
-    window.addEventListener('touchstart', cancelNavScroll, { passive: true });
+    window.addEventListener('wheel', clearPendingArrive, { passive: true });
+    window.addEventListener('touchstart', clearPendingArrive, { passive: true });
 
     return smoother;
   }
@@ -45,38 +54,29 @@
   }
 
   function scrollToY(targetY, { onArrive } = {}) {
-    cancelNavScroll();
+    clearPendingArrive();
 
-    if (smoother && window.gsap) {
-      const maxY = window.ScrollTrigger
-        ? window.ScrollTrigger.maxScroll(window)
-        : Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
-      const clampedY = Math.max(0, Math.min(maxY, targetY));
-      const startY = smoother.scrollTop();
-      const distance = Math.abs(clampedY - startY);
+    const maxY = window.ScrollTrigger
+      ? window.ScrollTrigger.maxScroll(window)
+      : Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+    const clampedY = Math.max(0, Math.min(maxY, targetY));
 
-      if (distance < 2) {
+    // Delegate desktop smooth glides directly to ScrollSmoother's single scrub tween
+    // to avoid per-frame scrollTop()/window.scrollTo() fighting native scroll events.
+    if (smoother && !window.ScrollTrigger?.isTouch) {
+      const currentVisualY = smoother.scrollTop();
+      if (Math.abs(clampedY - currentVisualY) < 2 && Math.abs(clampedY - window.scrollY) < 2) {
         onArrive?.();
         return;
       }
 
-      const duration = Math.min(1.4, Math.max(0.75, distance / 1000 + 0.55));
-      const scrollState = { y: startY };
-
-      navScrollTween = window.gsap.to(scrollState, {
-        y: clampedY,
-        duration,
-        ease: 'power3.inOut',
-        onUpdate: () => smoother.scrollTop(scrollState.y),
-        onComplete: () => {
-          navScrollTween = null;
-          onArrive?.();
-        },
-      });
-    } else {
-      window.scrollTo({ top: targetY, behavior: 'smooth' });
-      onArrive?.();
+      pendingOnArrive = onArrive || null;
+      smoother.scrollTo(clampedY, true);
+      return;
     }
+
+    window.scrollTo({ top: clampedY, behavior: 'smooth' });
+    onArrive?.();
   }
 
   function scrollToSection(section, { moveFocus = true } = {}) {
@@ -88,15 +88,23 @@
       ? (section.id === 'main' ? section : section.querySelector('h2'))
       : null;
 
+    const focusOnArrive = () => {
+      if (!focusTarget) return;
+      suppressFocusScroll = true;
+      focusTarget.focus({ preventScroll: true });
+      suppressFocusScroll = false;
+    };
+
     if (smoother) {
       const margin = Number.parseFloat(window.getComputedStyle(section).scrollMarginBlockStart) || 0;
-      const targetY = smoother.offset(section, margin ? `top ${margin}px` : 'top top', true);
-      scrollToY(targetY, {
-        onArrive: () => focusTarget?.focus({ preventScroll: true }),
-      });
+      const content = smoother.content();
+      const targetY = content && !window.ScrollTrigger?.isTouch
+        ? section.getBoundingClientRect().top - content.getBoundingClientRect().top - margin
+        : Math.max(0, section.getBoundingClientRect().top + window.scrollY - margin);
+      scrollToY(targetY, { onArrive: focusOnArrive });
     } else {
       section.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      focusTarget?.focus({ preventScroll: true });
+      focusOnArrive();
     }
   }
 

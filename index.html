@@ -4,6 +4,29 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="theme-color" content="#f2f7ff">
+    <script>
+      (() => {
+        let theme = 'light';
+        try {
+          const saved = localStorage.getItem('meghvault-theme');
+          theme = saved === 'light' || saved === 'dark'
+            ? saved
+            : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        } catch {}
+        document.documentElement.dataset.theme = theme;
+        const meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute('content', theme === 'dark' ? '#050a18' : '#f2f7ff');
+        const preload = document.createElement('link');
+        preload.rel = 'preload';
+        preload.as = 'image';
+        preload.fetchPriority = 'high';
+        preload.imageSizes = '(max-width: 860px) 92vw, 56vw';
+        preload.imageSrcset = theme === 'dark'
+          ? 'public/assets/images/dark/hero-dashboard-760.webp 760w, public/assets/images/dark/hero-dashboard.webp 1536w'
+          : 'public/assets/images/hero-dashboard-760.webp 760w, public/assets/images/hero-dashboard.webp 1478w';
+        document.head.appendChild(preload);
+      })();
+    </script>
     <meta
       name="description"
       content="A simple, organized home for your files. Store, manage, preview, and bring files from Google Drive, Google Photos, and GitHub together in MeghVault."
@@ -12,19 +35,13 @@
 
     <link rel="icon" type="image/png" href="public/assets/logo/logo.png">
     <link rel="preload" as="font" type="font/woff2" href="public/assets/fonts/inter-latin-variable.woff2" crossorigin>
-    <link
-      rel="preload"
-      as="image"
-      imagesrcset="public/assets/images/hero-dashboard-760.webp 760w, public/assets/images/hero-dashboard.webp 1478w"
-      imagesizes="(max-width: 860px) 92vw, 56vw"
-      fetchpriority="high"
-    >
     <link rel="stylesheet" href="styles/base.css">
     <link rel="stylesheet" href="styles/header.css">
     <link rel="stylesheet" href="styles/hero.css">
     <link rel="stylesheet" href="styles/features.css">
     <link rel="stylesheet" href="styles/cloud-import.css">
     <link rel="stylesheet" href="styles/footer.css">
+    <link rel="stylesheet" href="styles/dark.css">
 
     <!-- Vendor: GSAP Core, ScrollTrigger, and ScrollSmoother -->
     <script src="public/assets/vendor/gsap/gsap.min.js" defer></script>
@@ -34,6 +51,7 @@
     <!-- App Utilities & Feature Modules -->
     <script src="scripts/utils/dom.js" defer></script>
     <script src="scripts/utils/smooth-scroll.js" defer></script>
+    <script src="scripts/modules/theme.js" defer></script>
     <script src="scripts/modules/navbar.js" defer></script>
     <script src="scripts/modules/cloud-import.js" defer></script>
     <script src="scripts/modules/animations.js" defer></script>
@@ -57,21 +75,58 @@
             <a href="#how-it-works" data-scroll-target="how-it-works">How it works</a>
           </nav>
 
-          <a class="button button-primary button-small" href="/signup">Get started</a>
+          <div class="header-actions">
+            <button
+              type="button"
+              class="theme-toggle"
+              data-theme-toggle
+              aria-pressed="false"
+              aria-label="Switch to dark mode"
+              title="Switch to dark mode"
+            >
+              <svg
+                class="theme-icon-moon"
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.9"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" />
+              </svg>
+              <svg
+                class="theme-icon-sun"
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.9"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <circle cx="12" cy="12" r="4" />
+                <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41" />
+              </svg>
+            </button>
 
-          <button
-            class="nav-toggle"
-            type="button"
-            aria-expanded="false"
-            aria-controls="primary-nav"
-            aria-label="Toggle navigation menu"
-          >
-            <span class="nav-toggle-lines" aria-hidden="true">
-              <span></span>
-              <span></span>
-              <span></span>
-            </span>
-          </button>
+            <a class="button button-primary button-small" href="/signup">Get started</a>
+
+            <button
+              class="nav-toggle"
+              type="button"
+              aria-expanded="false"
+              aria-controls="primary-nav"
+              aria-label="Toggle navigation menu"
+            >
+              <span class="nav-toggle-lines" aria-hidden="true">
+                <span></span>
+                <span></span>
+                <span></span>
+              </span>
+            </button>
+          </div>
         </header>
 
         <main id="main" tabindex="-1">
@@ -114,6 +169,14 @@
                     class="dashboard-image"
                     src="public/assets/images/hero-dashboard.webp"
                     srcset="public/assets/images/hero-dashboard-760.webp 760w, public/assets/images/hero-dashboard.webp 1478w"
+                    data-light-src="public/assets/images/hero-dashboard.webp"
+                    data-light-srcset="public/assets/images/hero-dashboard-760.webp 760w, public/assets/images/hero-dashboard.webp 1478w"
+                    data-light-width="1478"
+                    data-light-height="1064"
+                    data-dark-src="public/assets/images/dark/hero-dashboard.webp"
+                    data-dark-srcset="public/assets/images/dark/hero-dashboard-760.webp 760w, public/assets/images/dark/hero-dashboard.webp 1536w"
+                    data-dark-width="1536"
+                    data-dark-height="1024"
                     sizes="(max-width: 860px) 92vw, 56vw"
                     alt="MeghVault drive preview with organized folders, video, document and image files, an upload progress card, and a share link."
                     width="1478"
@@ -208,6 +271,12 @@
                   <img
                     class="feature-art"
                     src="public/assets/images/feature-preview.webp"
+                    data-light-src="public/assets/images/feature-preview.webp"
+                    data-light-width="320"
+                    data-light-height="240"
+                    data-dark-src="public/assets/images/dark/feature-preview.webp"
+                    data-dark-width="360"
+                    data-dark-height="240"
                     width="320"
                     height="240"
                     alt=""
@@ -267,6 +336,12 @@
                   <img
                     class="feature-art"
                     src="public/assets/images/feature-share.webp"
+                    data-light-src="public/assets/images/feature-share.webp"
+                    data-light-width="288"
+                    data-light-height="263"
+                    data-dark-src="public/assets/images/dark/feature-share.webp"
+                    data-dark-width="320"
+                    data-dark-height="320"
                     width="288"
                     height="263"
                     alt=""
@@ -520,6 +595,12 @@
                 <div class="free-plan-art">
                   <img
                     src="public/assets/images/free-plan-folders.webp"
+                    data-light-src="public/assets/images/free-plan-folders.webp"
+                    data-light-width="448"
+                    data-light-height="336"
+                    data-dark-src="public/assets/images/feature-organize.webp"
+                    data-dark-width="512"
+                    data-dark-height="512"
                     width="448"
                     height="336"
                     alt=""

@@ -14,6 +14,7 @@
 ## Highlights & Interactive Features
 
 - **Zero-Build Static Architecture:** Plain HTML, parallel modular CSS stylesheets, and modular vanilla JavaScript with no bundler or runtime CDN dependencies.
+- **Light & Dark Mode:** Automatic system theme detection (`prefers-color-scheme: dark`) with a persistent Sun/Moon header toggle (`styles/dark.css` + `scripts/modules/theme.js`), zero-FOUC initialization, and dark-mode WebP assets under `public/assets/images/dark/`.
 - **GSAP Smooth Scrolling & Motion:** Locally bundled **GSAP 3.15.1** (`gsap.min.js`, `ScrollTrigger.min.js`, `ScrollSmoother.min.js`) powering smooth scrolling, `power3.inOut` section/top glides, scrubbed depth parallax, 3D pointer tilt on the hero dashboard preview, ambient floats, and staggered scroll reveals.
 - **Responsive Header & Mobile Hamburger Menu:** Three-column centered navigation on desktop that collapses into a single-row bar with a frosted-glass dropdown drawer at `<= 760px`, supporting keyboard focus, `Escape` dismissal, outside click close, and resize cleanup.
 - **Playable Features Bento Grid:** Interactive **Organize**, **Preview**, **Import**, and **Share** cards with hover lifts and tactile click micro-animations.
@@ -37,13 +38,15 @@ MeghVault-Landing/
 │   ├── hero.css              # Hero layout, 3D dashboard figure & provider strip
 │   ├── features.css          # Bento grid & responsive feature cards
 │   ├── cloud-import.css      # 3-step guide, interactive import modal & free-plan strip
-│   └── footer.css            # Closing CTA banner & responsive footer
+│   ├── footer.css            # Closing CTA banner & responsive footer
+│   └── dark.css              # Dark mode palette, glass surfaces & polarity overrides
 ├── scripts/
 │   ├── index.js              # Application bootstrap
 │   ├── utils/
 │   │   ├── dom.js            # Pointer query, hash cleanup & click helpers
 │   │   └── smooth-scroll.js  # ScrollSmoother setup & smooth section/top scrolling
 │   └── modules/
+│       ├── theme.js          # Theme switcher, persistence & themed asset swapping
 │       ├── navbar.js         # Responsive hamburger drawer & anchor/brand links
 │       ├── cloud-import.js   # 3-stage import simulator & live 500 MiB storage meter
 │       └── animations.js     # GSAP entrances, tilt, hover springs & ScrollTriggers
@@ -51,7 +54,7 @@ MeghVault-Landing/
     └── assets/
         ├── UI/               # UI.png design showcase
         ├── fonts/            # Inter variable font & OFL.txt
-        ├── images/           # Background, dashboard, illustrations & SVG icons
+        ├── images/           # Light & dark (/dark) WebPs, illustrations & SVG icons
         ├── logo/             # MeghVault logo
         └── vendor/gsap/      # Local GSAP, ScrollTrigger & ScrollSmoother 3.15.1
 ```
