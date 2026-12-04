@@ -2,36 +2,32 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'self'; object-src 'none'; script-src 'self'; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src https://api.meghvault.cloud; form-action 'none'; upgrade-insecure-requests">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="theme-color" content="#f2f7ff">
-    <script>
-      (() => {
-        let theme = 'light';
-        try {
-          const saved = localStorage.getItem('meghvault-theme');
-          theme = saved === 'light' || saved === 'dark'
-            ? saved
-            : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-        } catch {}
-        document.documentElement.dataset.theme = theme;
-        const meta = document.querySelector('meta[name="theme-color"]');
-        if (meta) meta.setAttribute('content', theme === 'dark' ? '#050a18' : '#f2f7ff');
-        const preload = document.createElement('link');
-        preload.rel = 'preload';
-        preload.as = 'image';
-        preload.fetchPriority = 'high';
-        preload.imageSizes = '(max-width: 860px) 92vw, 56vw';
-        preload.imageSrcset = theme === 'dark'
-          ? 'public/assets/images/dark/hero-dashboard-760.webp 760w, public/assets/images/dark/hero-dashboard.webp 1536w'
-          : 'public/assets/images/hero-dashboard-760.webp 760w, public/assets/images/hero-dashboard.webp 1478w';
-        document.head.appendChild(preload);
-      })();
-    </script>
+    <script src="scripts/theme-init.js"></script>
     <meta
       name="description"
       content="A simple, organized home for your files. Store, manage, preview, and bring files from Google Drive, Google Photos, and GitHub together in MeghVault."
     >
     <title>MeghVault — Your files, beautifully together.</title>
+
+    <link rel="canonical" href="https://meghvault.cloud/">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="MeghVault">
+    <meta property="og:url" content="https://meghvault.cloud/">
+    <meta property="og:title" content="MeghVault — Your files, beautifully together.">
+    <meta property="og:description" content="Store, organize, preview and share your files. Bring Google Drive, Google Photos and GitHub together in MeghVault.">
+    <meta property="og:image" content="https://meghvault.cloud/public/assets/images/hero-dashboard.webp">
+    <meta property="og:image:alt" content="MeghVault workspace with organized folders, file previews, uploads and sharing.">
+    <meta property="og:image:width" content="1478">
+    <meta property="og:image:height" content="1064">
+    <meta property="og:image:type" content="image/webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="MeghVault — Your files, beautifully together.">
+    <meta name="twitter:description" content="A simple, organized home for your files, with imports from Google Drive, Google Photos and GitHub.">
+    <meta name="twitter:image" content="https://meghvault.cloud/public/assets/images/hero-dashboard.webp">
+    <meta name="twitter:image:alt" content="MeghVault workspace with organized folders, file previews, uploads and sharing.">
 
     <link rel="icon" type="image/png" href="public/assets/logo/logo.png">
     <link rel="preload" as="font" type="font/woff2" href="public/assets/fonts/inter-latin-variable.woff2" crossorigin>
@@ -55,6 +51,7 @@
     <script src="scripts/modules/navbar.js" defer></script>
     <script src="scripts/modules/cloud-import.js" defer></script>
     <script src="scripts/modules/animations.js" defer></script>
+    <script src="scripts/modules/auth-cta.js" defer></script>
     <script src="scripts/index.js" defer></script>
   </head>
 
@@ -111,7 +108,7 @@
               </svg>
             </button>
 
-            <a class="button button-primary button-small" href="/signup">Get started</a>
+            <a class="button button-primary button-small" href="https://app.meghvault.cloud/auth" data-session-cta>Get started</a>
 
             <button
               class="nav-toggle"
@@ -145,7 +142,7 @@
                     Google Photos, and GitHub—all in one place.
                   </p>
                   <div class="hero-actions">
-                    <a class="button button-primary" href="/signup">
+                    <a class="button button-primary" href="https://app.meghvault.cloud/auth">
                       Get started free
                       <svg
                         aria-hidden="true"
@@ -640,7 +637,7 @@
               <div class="closing-card">
                 <h2 id="closing-title">Ready to bring your files together?</h2>
                 <p>Create your free MeghVault account and get 500 MiB of storage today.</p>
-                <a class="button button-cta" href="/signup">
+                <a class="button button-cta" href="https://app.meghvault.cloud/auth">
                   Get started free
                   <svg
                     aria-hidden="true"
@@ -681,8 +678,8 @@
             <nav class="footer-nav" aria-labelledby="footer-legal-title">
               <h2 id="footer-legal-title">Legal</h2>
               <!-- Replace these paths with the published legal pages when available. -->
-              <a href="/privacy">Privacy Policy</a>
-              <a href="/terms">Terms of Service</a>
+              <a href="https://app.meghvault.cloud/privacy">Privacy Policy</a>
+              <a href="https://app.meghvault.cloud/terms">Terms of Service</a>
             </nav>
 
             <div class="footer-socials" aria-label="Social profiles">

@@ -6,6 +6,7 @@
   app.theme?.init();
   app.scroll?.init();
   app.navbar?.init();
+  void app.authCta?.init();
   app.cloudImport?.init();
   app.animations?.init();
 })();

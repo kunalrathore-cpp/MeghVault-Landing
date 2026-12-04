@@ -212,3 +212,9 @@ a {
     border: 1px solid ButtonText;
   }
 }
+
+/* Respect reduced motion while preserving static layout and focus affordances. */
+@media (prefers-reduced-motion: reduce) {
+  html, html:not(.has-gsap-smoother) { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

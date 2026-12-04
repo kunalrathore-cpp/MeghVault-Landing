@@ -2,6 +2,14 @@
 (() => {
   const app = (window.MeghVault = window.MeghVault || {});
 
+  let motionContext = null;
+  let motionCleanup = [];
+  function listen(target, type, handler) {
+    const safeHandler = motionContext.add(null, handler);
+    target.addEventListener(type, safeHandler);
+    motionCleanup.push(() => target.removeEventListener(type, safeHandler));
+  }
+
   function initHeroAnimations(gsap) {
     // Animate only transforms on above-the-fold LCP elements so first paint/LCP are never delayed.
     gsap.from('.site-header .brand, .site-header .header-nav a, .site-header .header-actions > *', {
@@ -48,7 +56,7 @@
       const shiftY = gsap.quickTo(dashboardImg, 'y', { duration: 0.5, ease: 'power3.out' });
       gsap.set(dashboardImg, { transformPerspective: 1100 });
 
-      heroSection.addEventListener('pointermove', (event) => {
+      listen(heroSection, 'pointermove', (event) => {
         const rect = heroSection.getBoundingClientRect();
         const nx = (event.clientX - rect.left) / rect.width - 0.5;
         const ny = (event.clientY - rect.top) / rect.height - 0.5;
@@ -58,7 +66,7 @@
         shiftY(ny * 12);
       });
 
-      heroSection.addEventListener('pointerleave', () => {
+      listen(heroSection, 'pointerleave', () => {
         rotY(0);
         rotX(0);
         shiftX(0);
@@ -74,8 +82,8 @@
       document.querySelectorAll(selector).forEach((el) => {
         const target = childSelector ? el.querySelector(childSelector) : el;
         if (!target) return;
-        el.addEventListener('pointerenter', () => gsap.to(target, enterVars));
-        el.addEventListener('pointerleave', () => gsap.to(target, leaveVars));
+        listen(el, 'pointerenter', () => gsap.to(target, enterVars));
+        listen(el, 'pointerleave', () => gsap.to(target, leaveVars));
       });
     };
 
@@ -145,19 +153,19 @@
       const art = card.querySelector('.feature-art');
 
       if (app.dom?.finePointer.matches) {
-        card.addEventListener('pointerenter', () => {
+        listen(card, 'pointerenter', () => {
           gsap.to(card, { y: -6, duration: 0.3, ease: 'power2.out' });
           if (icon) gsap.to(icon, { scale: 1.12, rotation: -6, duration: 0.3, ease: 'back.out(2)' });
           if (art) gsap.to(art, { '--art-y': '-8px', '--art-scale': 1.06, duration: 0.35, ease: 'power2.out' });
         });
-        card.addEventListener('pointerleave', () => {
+        listen(card, 'pointerleave', () => {
           gsap.to(card, { y: 0, duration: 0.3, ease: 'power2.out' });
           if (icon) gsap.to(icon, { scale: 1, rotation: 0, duration: 0.3, ease: 'power2.out' });
           if (art) gsap.to(art, { '--art-y': '0px', '--art-scale': 1, duration: 0.35, ease: 'power2.out' });
         });
       }
 
-      card.addEventListener('click', () => {
+      listen(card, 'click', () => {
         const tl = gsap.timeline();
         tl.to(card, { scale: 0.98, duration: 0.1, ease: 'power2.in' }).to(card, { scale: 1, duration: 0.32, ease: 'back.out(2)' });
         if (card.classList.contains('feature-organize') && art) {
@@ -386,13 +394,21 @@
     if (!window.gsap || typeof window.ScrollTrigger !== 'function') return;
     const { gsap, ScrollTrigger } = window;
 
-    // Batch all geometry reads before GSAP applies any inline transforms.
-    const layout = measureBelowFoldLayout();
-
-    initHeroAnimations(gsap);
-    initPointerMicroInteractions(gsap);
-    initFeatureCards(gsap, ScrollTrigger, layout);
-    initSectionReveals(gsap, ScrollTrigger, layout);
+    const media = gsap.matchMedia();
+    media.add('(prefers-reduced-motion: no-preference)', (context) => {
+      motionContext = context;
+      motionCleanup = [];
+      const layout = measureBelowFoldLayout();
+      initHeroAnimations(gsap);
+      initPointerMicroInteractions(gsap);
+      initFeatureCards(gsap, ScrollTrigger, layout);
+      initSectionReveals(gsap, ScrollTrigger, layout);
+      return () => {
+        motionCleanup.forEach((cleanup) => cleanup());
+        motionCleanup = [];
+        motionContext = null;
+      };
+    });
   }
 
   app.animations = {

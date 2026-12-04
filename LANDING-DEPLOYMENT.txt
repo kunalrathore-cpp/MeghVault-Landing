@@ -1,0 +1,33 @@
+MeghVault landing deployment (2026-12-04)
+
+This is a buildless static website for https://meghvault.cloud/.
+Publish only index.html, scripts/, styles/ and public/ while preserving paths.
+Do not publish .git/, tests/, README.md or setup/documentation files.
+The public/assets prefix is part of the source URLs; retain the public directory.
+Use HTTPS. The production API must allow https://meghvault.cloud with credentials.
+Keep the landing response publicly cacheable; the authenticated response comes
+from the separate cache-bypassed API. Never cache the personalized API response.
+
+Mutable files have unversioned names: use short Cache-Control, for example
+public,max-age=0,s-maxage=300,must-revalidate, and invalidate changed paths after
+publishing. Do not apply a one-year immutable policy to unversioned JS or CSS.
+
+index.html includes a restrictive meta CSP. Do not attach an incompatible
+response-header CSP that blocks the API connection or the same-origin scripts.
+For a landing-specific CloudFront response policy, use the same CSP directives
+from index.html plus frame-ancestors 'none' in the HTTP header. The latter cannot
+be enforced by a meta CSP. Add nosniff, Referrer-Policy and X-Frame-Options: DENY.
+Keep style-src unsafe-inline for GSAP/style property updates; script-src remains
+self only. No unsafe-inline script or unsafe-eval is needed.
+
+Before changing root DNS, configure its certificate and hosting distribution.
+Keep app.meghvault.cloud and api.meghvault.cloud routing and DNS unchanged.
+Root www routing is not implemented; add it only with its own DNS/TLS/redirect
+configuration and, if it directly serves the page, the corresponding API origin.
+
+After publication: check legal links, mobile menu, light/dark mode and import
+demo, then sign in/out in the app and return to the landing tab to verify the CTA.
+Check social-card rendering after the canonical URL and image are publicly live.
+The social preview uses the existing hero-dashboard.webp image.
+
+Tests: node --test tests/*.test.cjs

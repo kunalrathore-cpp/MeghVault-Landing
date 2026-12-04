@@ -8,8 +8,8 @@
 ## Highlights & Interactive Features
 
 - **Zero-Build Static Architecture:** Plain HTML, parallel modular CSS stylesheets, and modular vanilla JavaScript with no bundler or runtime CDN dependencies.
-- **Light & Dark Mode:** Automatic system theme detection (`prefers-color-scheme: dark`) with a persistent Sun/Moon header toggle (`styles/dark.css` + `scripts/modules/theme.js`), zero-FOUC initialization, and dark-mode WebP assets under `public/assets/images/dark/`.
-- **GSAP Smooth Scrolling & Motion:** Locally bundled **GSAP 3.15.1** (`gsap.min.js`, `ScrollTrigger.min.js`, `ScrollSmoother.min.js`) powering smooth scrolling, `power3.inOut` section/top glides, scrubbed depth parallax, 3D pointer tilt on the hero dashboard preview, ambient floats, and staggered scroll reveals.
+- **Light & Dark Mode:** Automatic system theme detection (`prefers-color-scheme: dark`) with a persistent Sun/Moon header toggle (`styles/dark.css` + `scripts/modules/theme.js`), early external theme initialization, and dark-mode WebP assets under `public/assets/images/dark/`.
+- **GSAP Smooth Scrolling & Motion:** Locally bundled **GSAP 3.15.1** (`gsap.min.js`, `ScrollTrigger.min.js`, `ScrollSmoother.min.js`) powering smooth scrolling, `power3.inOut` section/top glides, scrubbed depth parallax (disabled for reduced motion), 3D pointer tilt on the hero dashboard preview, ambient floats, and staggered scroll reveals.
 - **Responsive Header & Mobile Hamburger Menu:** Three-column centered navigation on desktop that collapses into a single-row bar with a frosted-glass dropdown drawer at `<= 760px`, supporting keyboard focus, `Escape` dismissal, outside click close, and resize cleanup.
 - **Playable Features Bento Grid:** Interactive **Organize**, **Preview**, **Import**, and **Share** cards with hover lifts and tactile click micro-animations.
 - **Interactive 3-Step Cloud Import Simulator:**
@@ -71,3 +71,11 @@ Because all styles, fonts, images, and GSAP vendor scripts are bundled locally:
 
 - **Inter Font:** SIL Open Font License (`public/assets/fonts/OFL.txt`).
 - **GSAP (`3.15.1`):** GreenSock Standard "No Charge" License (`https://gsap.com/standard-license`).
+
+## Session-aware navbar
+
+The navbar checks the API session and shows Dashboard for signed-in users. See [SESSION-CTA.md](SESSION-CTA.md) for the required production CORS setting, fallback behaviour, and tests.
+
+## Production readiness
+
+Legal links, canonical/social metadata, an external theme bootstrap and a restrictive Content Security Policy are configured for meghvault.cloud. Animations respect reduced-motion preferences. Run node --test tests/*.test.cjs for the session CTA and production regression checks. Deployment instructions are in [LANDING-DEPLOYMENT.txt](LANDING-DEPLOYMENT.txt).

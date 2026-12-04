@@ -4,8 +4,10 @@
 
   const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
 
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
   function canAnimate() {
-    return Boolean(window.gsap);
+    return Boolean(window.gsap) && !reducedMotion.matches;
   }
 
   function cleanUrlHash() {
@@ -21,6 +23,7 @@
 
   app.dom = {
     finePointer,
+    reducedMotion,
     canAnimate,
     cleanUrlHash,
     isPrimaryUnmodifiedClick,
