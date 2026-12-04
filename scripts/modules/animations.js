@@ -271,11 +271,11 @@
 
     if (layout.freePlan) {
       if (app.dom?.finePointer.matches && freePlanImg) {
-        layout.freePlan.addEventListener('pointerenter', () => {
+        listen(layout.freePlan, 'pointerenter', () => {
           gsap.to(freePlanImg, { scale: 1.06, duration: 0.3, ease: 'back.out(2)' });
           if (storageIcon) gsap.to(storageIcon, { scale: 1.1, duration: 0.3, ease: 'back.out(2)' });
         });
-        layout.freePlan.addEventListener('pointerleave', () => {
+        listen(layout.freePlan, 'pointerleave', () => {
           gsap.to(freePlanImg, { scale: 1, duration: 0.3, ease: 'power2.out' });
           if (storageIcon) gsap.to(storageIcon, { scale: 1, duration: 0.25, ease: 'power2.out' });
         });
@@ -394,8 +394,17 @@
     if (!window.gsap || typeof window.ScrollTrigger !== 'function') return;
     const { gsap, ScrollTrigger } = window;
 
-    const media = gsap.matchMedia();
-    media.add('(prefers-reduced-motion: no-preference)', (context) => {
+    gsap.registerPlugin(ScrollTrigger);
+    let activeContext = null;
+    function applyMotion() {
+      activeContext?.revert();
+      activeContext = null;
+      if (app.dom?.reducedMotion.matches) {
+        const value = document.querySelector('[data-storage-value]');
+        if (value && !app.cloudImport?.isDemoActive()) value.textContent = '500 MiB';
+        return;
+      }
+      activeContext = gsap.context((context) => {
       motionContext = context;
       motionCleanup = [];
       const layout = measureBelowFoldLayout();
@@ -408,7 +417,10 @@
         motionCleanup = [];
         motionContext = null;
       };
-    });
+      });
+    }
+    app.dom?.reducedMotion.addEventListener('change', applyMotion);
+    applyMotion();
   }
 
   app.animations = {

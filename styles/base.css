@@ -213,8 +213,10 @@ a {
   }
 }
 
-/* Respect reduced motion while preserving static layout and focus affordances. */
+/* A deliberate site choice can enable motion without changing OS preferences. */
+html[data-motion="reduced"] { scroll-behavior: auto !important; }
+html[data-motion="reduced"] *, html[data-motion="reduced"] *::before, html[data-motion="reduced"] *::after { animation: none !important; transition: none !important; }
 @media (prefers-reduced-motion: reduce) {
-  html, html:not(.has-gsap-smoother) { scroll-behavior: auto; }
-  *, *::before, *::after { animation: none !important; transition: none !important; }
+  html:not([data-motion="full"]) { scroll-behavior: auto !important; }
+  html:not([data-motion="full"]) *, html:not([data-motion="full"]) *::before, html:not([data-motion="full"]) *::after { animation: none !important; transition: none !important; }
 }

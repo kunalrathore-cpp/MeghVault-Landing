@@ -57,3 +57,5 @@ Reduced-motion users get native instant section scrolling and an immediately com
 Run: node --test tests/*.test.cjs
 
 Desktop/mobile preview, light/dark theme switching, mobile menu, anchor focus and simulated import completion were checked under the CSP. Reduced-motion startup/preference handling has regression coverage; an OS-level assistive technology audit and live social-card rendering have not been performed.
+
+Motion preference: the footer Enable motion / Reduce motion control saves a per-site choice under meghvault-motion. Without a choice the OS preference is honored. Enable motion explicitly restores the original GSAP entrances, hover interactions, parallax, smooth scrolling and demo animation, even if the OS reports reduced motion. The choice persists on reload.

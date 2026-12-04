@@ -79,3 +79,5 @@ The navbar checks the API session and shows Dashboard for signed-in users. See [
 ## Production readiness
 
 Legal links, canonical/social metadata, an external theme bootstrap and a restrictive Content Security Policy are configured for meghvault.cloud. Animations respect reduced-motion preferences. Run node --test tests/*.test.cjs for the session CTA and production regression checks. Deployment instructions are in [LANDING-DEPLOYMENT.txt](LANDING-DEPLOYMENT.txt).
+
+Motion preference: the footer Enable motion / Reduce motion control saves a per-site choice under meghvault-motion. Without a choice the OS preference is honored. Enable motion explicitly restores the original GSAP entrances, hover interactions, parallax, smooth scrolling and demo animation, even if the OS reports reduced motion. The choice persists on reload.

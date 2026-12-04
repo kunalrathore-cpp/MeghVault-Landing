@@ -71,3 +71,37 @@ test('theme initialization works when localStorage is unavailable', () => {
   assert.equal(document.documentElement.dataset.theme, 'light');
   assert.equal(head.preload.rel, 'preload');
 });
+
+test('explicit full motion overrides a reduced OS preference and persists across reloads', () => {
+  const values = new Map();
+  const media = { matches: true, addEventListener() {} };
+  const button = { textContent: '', setAttribute() {}, addEventListener() {} };
+  const document = { documentElement: { dataset: {} }, querySelectorAll: () => [button] };
+  const make = () => {
+    const window = { gsap: {}, matchMedia: query => query.includes('reduced-motion') ? media : { matches: true }, localStorage: { getItem: key => values.get(key), setItem: (key, value) => values.set(key, value) } };
+    vm.runInNewContext(read('scripts/utils/dom.js'), { window, document });
+    return window.MeghVault.dom;
+  };
+  const dom = make();
+  dom.init();
+  assert.equal(dom.canAnimate(), false);
+  let notifications = 0;
+  dom.reducedMotion.addEventListener('change', () => notifications++);
+  dom.setMotion(true);
+  assert.equal(dom.canAnimate(), true);
+  assert.equal(document.documentElement.dataset.motion, 'full');
+  assert.equal(button.textContent, 'Reduce motion');
+  assert.equal(notifications, 1);
+  const restored = make();
+  restored.init();
+  assert.equal(restored.canAnimate(), true);
+  restored.setMotion(false);
+  assert.equal(restored.canAnimate(), false);
+  assert.equal(button.textContent, 'Enable motion');
+});
+
+test('full-motion OS defaults retain the original animation path without an override', () => {
+  const window = { gsap: {}, matchMedia: () => ({ matches: false }) };
+  vm.runInNewContext(read('scripts/utils/dom.js'), { window });
+  assert.equal(window.MeghVault.dom.canAnimate(), true);
+});

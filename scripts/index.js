@@ -3,6 +3,7 @@
   const app = window.MeghVault;
   if (!app) return;
 
+  app.dom?.init();
   app.theme?.init();
   app.scroll?.init();
   app.navbar?.init();
