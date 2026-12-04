@@ -52,10 +52,10 @@ After publishing the landing page and updating API CORS:
 
 Legal links point to the app legal pages. The landing now supplies canonical/Open Graph/Twitter metadata and a restrictive meta CSP. Theme initialization is an early same-origin external script; no inline script or unsafe-eval is required. Inline style changes remain permitted for GSAP and the interactive storage/progress indicators.
 
-Reduced-motion users get native instant section scrolling and an immediately completed import simulation. GSAP entrance/parallax/pointer contexts and smooth scrolling are reverted when the preference changes to reduce. Static layout and navigation remain available.
 
 Run: node --test tests/*.test.cjs
 
-Desktop/mobile preview, light/dark theme switching, mobile menu, anchor focus and simulated import completion were checked under the CSP. Reduced-motion startup/preference handling has regression coverage; an OS-level assistive technology audit and live social-card rendering have not been performed.
+Desktop/mobile preview, light/dark theme switching, mobile menu, anchor focus and simulated import completion were checked under the CSP. The original motion implementation has been restored at the operator request; reduced-motion handling is not claimed complete.
 
-Motion preference: the footer Enable motion / Reduce motion control saves a per-site choice under meghvault-motion. Without a choice the OS preference is honored. Enable motion explicitly restores the original GSAP entrances, hover interactions, parallax, smooth scrolling and demo animation, even if the OS reports reduced motion. The choice persists on reload.
+
+Original GSAP motion and associated CSS are restored byte-for-byte from commit 4259090. The added per-site motion toggle and gating are removed. Legal links, session CTA, metadata and external theme initialization remain.

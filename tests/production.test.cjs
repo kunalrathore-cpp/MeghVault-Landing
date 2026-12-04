@@ -27,40 +27,6 @@ test('CSP permits only local scripts and the session API; startup is external an
   assert.ok(html.indexOf('scripts/theme-init.js') < html.indexOf('styles/base.css'));
 });
 
-test('motion helper reflects preference changes without requiring a reload', () => {
-  const media = { matches: true };
-  const window = { gsap: {}, matchMedia: query => query.includes('reduced-motion') ? media : { matches: true } };
-  vm.runInNewContext(read('scripts/utils/dom.js'), { window });
-  assert.equal(window.MeghVault.dom.canAnimate(), false);
-  media.matches = false;
-  assert.equal(window.MeghVault.dom.canAnimate(), true);
-});
-
-test('reduced motion skips smooth scrolling and changing preference kills the smoother', () => {
-  let change, created = 0, killed = 0, sectionOptions;
-  const media = { matches: true, addEventListener: (_name, callback) => { change = callback; } };
-  const classes = new Set();
-  const document = { documentElement: { classList: { add: v => classes.add(v), remove: v => classes.delete(v) }, scrollHeight: 2000 } };
-  const window = {
-    innerHeight: 800, addEventListener() {},
-    gsap: { registerPlugin() {} },
-    ScrollTrigger: function () {},
-    ScrollSmoother: function () {},
-    MeghVault: { dom: { reducedMotion: media, cleanUrlHash() {} } },
-  };
-  window.ScrollSmoother.create = () => { created++; return { kill() { killed++; } }; };
-  vm.runInNewContext(read('scripts/utils/smooth-scroll.js'), { window, document });
-  window.MeghVault.scroll.init();
-  assert.equal(created, 0);
-  window.MeghVault.scroll.scrollToSection({ id: 'features', querySelector: () => null, scrollIntoView: options => { sectionOptions = options; } });
-  assert.equal(sectionOptions.behavior, 'auto');
-  media.matches = false; change({ matches: false });
-  assert.equal(created, 1);
-  media.matches = true; change({ matches: true });
-  assert.equal(killed, 1);
-  assert.equal(classes.has('has-gsap-smoother'), false);
-});
-
 test('theme initialization works when localStorage is unavailable', () => {
   const head = { appendChild(el) { this.preload = el; } };
   const document = { documentElement: { dataset: {} }, head, querySelector: () => null, createElement: () => ({}) };
@@ -72,36 +38,10 @@ test('theme initialization works when localStorage is unavailable', () => {
   assert.equal(head.preload.rel, 'preload');
 });
 
-test('explicit full motion overrides a reduced OS preference and persists across reloads', () => {
-  const values = new Map();
-  const media = { matches: true, addEventListener() {} };
-  const button = { textContent: '', setAttribute() {}, addEventListener() {} };
-  const document = { documentElement: { dataset: {} }, querySelectorAll: () => [button] };
-  const make = () => {
-    const window = { gsap: {}, matchMedia: query => query.includes('reduced-motion') ? media : { matches: true }, localStorage: { getItem: key => values.get(key), setItem: (key, value) => values.set(key, value) } };
-    vm.runInNewContext(read('scripts/utils/dom.js'), { window, document });
-    return window.MeghVault.dom;
-  };
-  const dom = make();
-  dom.init();
-  assert.equal(dom.canAnimate(), false);
-  let notifications = 0;
-  dom.reducedMotion.addEventListener('change', () => notifications++);
-  dom.setMotion(true);
-  assert.equal(dom.canAnimate(), true);
-  assert.equal(document.documentElement.dataset.motion, 'full');
-  assert.equal(button.textContent, 'Reduce motion');
-  assert.equal(notifications, 1);
-  const restored = make();
-  restored.init();
-  assert.equal(restored.canAnimate(), true);
-  restored.setMotion(false);
-  assert.equal(restored.canAnimate(), false);
-  assert.equal(button.textContent, 'Enable motion');
-});
-
-test('full-motion OS defaults retain the original animation path without an override', () => {
-  const window = { gsap: {}, matchMedia: () => ({ matches: false }) };
-  vm.runInNewContext(read('scripts/utils/dom.js'), { window });
-  assert.equal(window.MeghVault.dom.canAnimate(), true);
+test('original animation and styling sources are preserved exactly', () => {
+  const { execFileSync } = require('node:child_process');
+  for (const file of ["scripts/modules/animations.js","scripts/modules/cloud-import.js","scripts/utils/dom.js","scripts/utils/smooth-scroll.js","styles/base.css","styles/footer.css"]) {
+    const old = execFileSync('git', ['show', '4259090:' + file], { cwd: path.join(__dirname, '..'), encoding: 'utf8' });
+    assert.equal(read(file).replace(/\r\n/g, '\n'), old.replace(/\r\n/g, '\n'));
+  }
 });

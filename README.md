@@ -9,7 +9,7 @@
 
 - **Zero-Build Static Architecture:** Plain HTML, parallel modular CSS stylesheets, and modular vanilla JavaScript with no bundler or runtime CDN dependencies.
 - **Light & Dark Mode:** Automatic system theme detection (`prefers-color-scheme: dark`) with a persistent Sun/Moon header toggle (`styles/dark.css` + `scripts/modules/theme.js`), early external theme initialization, and dark-mode WebP assets under `public/assets/images/dark/`.
-- **GSAP Smooth Scrolling & Motion:** Locally bundled **GSAP 3.15.1** (`gsap.min.js`, `ScrollTrigger.min.js`, `ScrollSmoother.min.js`) powering smooth scrolling, `power3.inOut` section/top glides, scrubbed depth parallax (disabled for reduced motion), 3D pointer tilt on the hero dashboard preview, ambient floats, and staggered scroll reveals.
+- **GSAP Smooth Scrolling & Motion:** Locally bundled **GSAP 3.15.1** (`gsap.min.js`, `ScrollTrigger.min.js`, `ScrollSmoother.min.js`) powering smooth scrolling, `power3.inOut` section/top glides, scrubbed depth parallax, 3D pointer tilt on the hero dashboard preview, ambient floats, and staggered scroll reveals.
 - **Responsive Header & Mobile Hamburger Menu:** Three-column centered navigation on desktop that collapses into a single-row bar with a frosted-glass dropdown drawer at `<= 760px`, supporting keyboard focus, `Escape` dismissal, outside click close, and resize cleanup.
 - **Playable Features Bento Grid:** Interactive **Organize**, **Preview**, **Import**, and **Share** cards with hover lifts and tactile click micro-animations.
 - **Interactive 3-Step Cloud Import Simulator:**
@@ -78,6 +78,7 @@ The navbar checks the API session and shows Dashboard for signed-in users. See [
 
 ## Production readiness
 
-Legal links, canonical/social metadata, an external theme bootstrap and a restrictive Content Security Policy are configured for meghvault.cloud. Animations respect reduced-motion preferences. Run node --test tests/*.test.cjs for the session CTA and production regression checks. Deployment instructions are in [LANDING-DEPLOYMENT.txt](LANDING-DEPLOYMENT.txt).
+Legal links, canonical/social metadata, an external theme bootstrap and a restrictive Content Security Policy are configured for meghvault.cloud. Run node --test tests/*.test.cjs for the session CTA and production regression checks. Deployment instructions are in [LANDING-DEPLOYMENT.txt](LANDING-DEPLOYMENT.txt).
 
-Motion preference: the footer Enable motion / Reduce motion control saves a per-site choice under meghvault-motion. Without a choice the OS preference is honored. Enable motion explicitly restores the original GSAP entrances, hover interactions, parallax, smooth scrolling and demo animation, even if the OS reports reduced motion. The choice persists on reload.
+
+Original GSAP motion and associated CSS are restored byte-for-byte from commit 4259090. The added per-site motion toggle and gating are removed. Legal links, session CTA, metadata and external theme initialization remain.

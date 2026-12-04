@@ -2,14 +2,6 @@
 (() => {
   const app = (window.MeghVault = window.MeghVault || {});
 
-  let motionContext = null;
-  let motionCleanup = [];
-  function listen(target, type, handler) {
-    const safeHandler = motionContext.add(null, handler);
-    target.addEventListener(type, safeHandler);
-    motionCleanup.push(() => target.removeEventListener(type, safeHandler));
-  }
-
   function initHeroAnimations(gsap) {
     // Animate only transforms on above-the-fold LCP elements so first paint/LCP are never delayed.
     gsap.from('.site-header .brand, .site-header .header-nav a, .site-header .header-actions > *', {
@@ -56,7 +48,7 @@
       const shiftY = gsap.quickTo(dashboardImg, 'y', { duration: 0.5, ease: 'power3.out' });
       gsap.set(dashboardImg, { transformPerspective: 1100 });
 
-      listen(heroSection, 'pointermove', (event) => {
+      heroSection.addEventListener('pointermove', (event) => {
         const rect = heroSection.getBoundingClientRect();
         const nx = (event.clientX - rect.left) / rect.width - 0.5;
         const ny = (event.clientY - rect.top) / rect.height - 0.5;
@@ -66,7 +58,7 @@
         shiftY(ny * 12);
       });
 
-      listen(heroSection, 'pointerleave', () => {
+      heroSection.addEventListener('pointerleave', () => {
         rotY(0);
         rotX(0);
         shiftX(0);
@@ -82,8 +74,8 @@
       document.querySelectorAll(selector).forEach((el) => {
         const target = childSelector ? el.querySelector(childSelector) : el;
         if (!target) return;
-        listen(el, 'pointerenter', () => gsap.to(target, enterVars));
-        listen(el, 'pointerleave', () => gsap.to(target, leaveVars));
+        el.addEventListener('pointerenter', () => gsap.to(target, enterVars));
+        el.addEventListener('pointerleave', () => gsap.to(target, leaveVars));
       });
     };
 
@@ -153,19 +145,19 @@
       const art = card.querySelector('.feature-art');
 
       if (app.dom?.finePointer.matches) {
-        listen(card, 'pointerenter', () => {
+        card.addEventListener('pointerenter', () => {
           gsap.to(card, { y: -6, duration: 0.3, ease: 'power2.out' });
           if (icon) gsap.to(icon, { scale: 1.12, rotation: -6, duration: 0.3, ease: 'back.out(2)' });
           if (art) gsap.to(art, { '--art-y': '-8px', '--art-scale': 1.06, duration: 0.35, ease: 'power2.out' });
         });
-        listen(card, 'pointerleave', () => {
+        card.addEventListener('pointerleave', () => {
           gsap.to(card, { y: 0, duration: 0.3, ease: 'power2.out' });
           if (icon) gsap.to(icon, { scale: 1, rotation: 0, duration: 0.3, ease: 'power2.out' });
           if (art) gsap.to(art, { '--art-y': '0px', '--art-scale': 1, duration: 0.35, ease: 'power2.out' });
         });
       }
 
-      listen(card, 'click', () => {
+      card.addEventListener('click', () => {
         const tl = gsap.timeline();
         tl.to(card, { scale: 0.98, duration: 0.1, ease: 'power2.in' }).to(card, { scale: 1, duration: 0.32, ease: 'back.out(2)' });
         if (card.classList.contains('feature-organize') && art) {
@@ -271,11 +263,11 @@
 
     if (layout.freePlan) {
       if (app.dom?.finePointer.matches && freePlanImg) {
-        listen(layout.freePlan, 'pointerenter', () => {
+        layout.freePlan.addEventListener('pointerenter', () => {
           gsap.to(freePlanImg, { scale: 1.06, duration: 0.3, ease: 'back.out(2)' });
           if (storageIcon) gsap.to(storageIcon, { scale: 1.1, duration: 0.3, ease: 'back.out(2)' });
         });
-        listen(layout.freePlan, 'pointerleave', () => {
+        layout.freePlan.addEventListener('pointerleave', () => {
           gsap.to(freePlanImg, { scale: 1, duration: 0.3, ease: 'power2.out' });
           if (storageIcon) gsap.to(storageIcon, { scale: 1, duration: 0.25, ease: 'power2.out' });
         });
@@ -394,33 +386,13 @@
     if (!window.gsap || typeof window.ScrollTrigger !== 'function') return;
     const { gsap, ScrollTrigger } = window;
 
-    gsap.registerPlugin(ScrollTrigger);
-    let activeContext = null;
-    function applyMotion() {
-      activeContext?.revert();
-      activeContext = null;
-      if (app.dom?.reducedMotion.matches) {
-        const value = document.querySelector('[data-storage-value]');
-        if (value && !app.cloudImport?.isDemoActive()) value.textContent = '500 MiB';
-        return;
-      }
-      activeContext = gsap.context((context) => {
-      motionContext = context;
-      motionCleanup = [];
-      const layout = measureBelowFoldLayout();
-      initHeroAnimations(gsap);
-      initPointerMicroInteractions(gsap);
-      initFeatureCards(gsap, ScrollTrigger, layout);
-      initSectionReveals(gsap, ScrollTrigger, layout);
-      return () => {
-        motionCleanup.forEach((cleanup) => cleanup());
-        motionCleanup = [];
-        motionContext = null;
-      };
-      });
-    }
-    app.dom?.reducedMotion.addEventListener('change', applyMotion);
-    applyMotion();
+    // Batch all geometry reads before GSAP applies any inline transforms.
+    const layout = measureBelowFoldLayout();
+
+    initHeroAnimations(gsap);
+    initPointerMicroInteractions(gsap);
+    initFeatureCards(gsap, ScrollTrigger, layout);
+    initSectionReveals(gsap, ScrollTrigger, layout);
   }
 
   app.animations = {

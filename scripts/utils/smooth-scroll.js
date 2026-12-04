@@ -18,25 +18,7 @@
   }
 
   function init() {
-    app.dom?.reducedMotion.addEventListener('change', (event) => {
-      if (event.matches) {
-        smoother?.kill();
-        smoother = null;
-        clearPendingArrive();
-        document.documentElement.classList.remove('has-gsap-smoother');
-      } else {
-        createSmoother();
-      }
-    });
-    window.addEventListener('wheel', clearPendingArrive, { passive: true });
-    window.addEventListener('touchstart', clearPendingArrive, { passive: true });
-    return createSmoother();
-  }
-
-  function createSmoother() {
     if (
-      app.dom?.reducedMotion.matches ||
-      smoother ||
       !window.gsap ||
       typeof window.gsap.registerPlugin !== 'function' ||
       typeof window.ScrollTrigger !== 'function' ||
@@ -60,6 +42,9 @@
       onFocusIn: () => !suppressFocusScroll,
       onStop: flushPendingArrive,
     });
+
+    window.addEventListener('wheel', clearPendingArrive, { passive: true });
+    window.addEventListener('touchstart', clearPendingArrive, { passive: true });
 
     return smoother;
   }
@@ -90,7 +75,7 @@
       return;
     }
 
-    window.scrollTo({ top: clampedY, behavior: app.dom?.reducedMotion.matches ? 'auto' : 'smooth' });
+    window.scrollTo({ top: clampedY, behavior: 'smooth' });
     onArrive?.();
   }
 
@@ -118,7 +103,7 @@
         : Math.max(0, section.getBoundingClientRect().top + window.scrollY - margin);
       scrollToY(targetY, { onArrive: focusOnArrive });
     } else {
-      section.scrollIntoView({ behavior: app.dom?.reducedMotion.matches ? 'auto' : 'smooth', block: 'start' });
+      section.scrollIntoView({ behavior: 'smooth', block: 'start' });
       focusOnArrive();
     }
   }

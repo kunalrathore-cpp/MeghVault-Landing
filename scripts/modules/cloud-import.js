@@ -43,13 +43,6 @@
 
   function init() {
     const canAnimate = () => Boolean(app.dom?.canAnimate());
-    app.dom?.reducedMotion.addEventListener('change', (event) => {
-      if (event.matches) {
-        progressTween?.progress(1);
-        progressTween?.kill();
-        progressTween = null;
-      }
-    });
     const storageValueEl = document.querySelector('[data-storage-value]');
     const storageLabelEl = document.querySelector('[data-storage-label]');
     const storageMeterFill = document.querySelector('.storage-meter-fill');

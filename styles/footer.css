@@ -271,6 +271,3 @@
     outline-color: Highlight;
   }
 }
-
-.motion-toggle { min-height: 44px; padding: 8px 14px; margin-top: 12px; border: 1px solid currentColor; border-radius: 12px; background: transparent; color: inherit; font: inherit; font-size: 13px; cursor: pointer; }
-.motion-toggle:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 3px; }
