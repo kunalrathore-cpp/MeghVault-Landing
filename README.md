@@ -5,12 +5,6 @@
 
 ---
 
-## UI Showcase
-
-![MeghVault Landing Page UI Showcase](./public/assets/UI/UI.png)
-
----
-
 ## Highlights & Interactive Features
 
 - **Zero-Build Static Architecture:** Plain HTML, parallel modular CSS stylesheets, and modular vanilla JavaScript with no bundler or runtime CDN dependencies.
