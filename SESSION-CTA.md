@@ -1,7 +1,7 @@
 # Session-aware navbar CTA
 
 The navbar renders Get started by default and links to https://app.meghvault.cloud/auth.
-scripts/modules/auth-cta.js checks https://api.meghvault.cloud/api/user/session with
+scripts/modules/auth-cta.js checks https://api.meghvault.cloud/api/user/session-status with
 credentials: include and cache: no-store. Only a successful User/Admin response changes
 the navbar to Dashboard, linking to https://app.meghvault.cloud/. No cookie is read by
 JavaScript and no session/token value is written into HTML, URLs or browser storage.
@@ -27,7 +27,7 @@ Do not copy a local environment file over the server's filled production file.
 The existing backend supports this environment configuration; no backend rebuild is
 required. The operator applied this CORS setting and restarted the API on 2026-12-04. Public header checks confirmed both exact production origins are allowed with credentials, and an untrusted origin receives no CORS allowance. The signed-in navbar check still requires the landing page to be published on the root domain.
 
-The landing response CSP must permit connect-src https://api.meghvault.cloud.
+The landing response CSP must permit connect-src 'self' https://api.meghvault.cloud.
 The API must continue bypassing Cloudflare cache. Keep session cookies HttpOnly and
 Secure; no parent-domain cookie is needed. The root landing and API are same-site HTTPS.
 

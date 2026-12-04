@@ -1,7 +1,7 @@
 MeghVault landing deployment (2026-12-04)
 
 This is a buildless static website for https://meghvault.cloud/.
-Publish only index.html, scripts/, styles/ and public/ while preserving paths.
+Publish index.html, robots.txt, sitemap.xml, llms.txt, scripts/, styles/ and public/ while preserving paths.
 Do not publish .git/, tests/, README.md or setup/documentation files.
 The public/assets prefix is part of the source URLs; retain the public directory.
 Use HTTPS. The production API must allow https://meghvault.cloud with credentials.
@@ -31,3 +31,10 @@ Check social-card rendering after the canonical URL and image are publicly live.
 The social preview uses the existing hero-dashboard.webp image.
 
 Tests: node --test tests/*.test.cjs
+
+Audit fix (2026-12-05): deploy the backend /api/user/session-status endpoint first.
+It returns 200 with role:null for guests; /api/user/session remains protected (401).
+Then upload index.html, scripts/modules/auth-cta.js, robots.txt, sitemap.xml and llms.txt.
+Use text/plain for .txt, application/xml for sitemap.xml and the existing short Cache-Control.
+Invalidate those five paths on landing distribution E1MYPHXJ6M264Y.
+No CloudFront policy, DNS or animation change is required.

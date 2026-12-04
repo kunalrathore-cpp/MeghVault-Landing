@@ -1,0 +1,13 @@
+# MeghVault
+
+> MeghVault is a personal cloud storage app for organizing, previewing, importing and sharing files.
+
+The landing page describes the product. Private files and account actions require authentication in the app. Google Drive, Google Photos and GitHub imports are available.
+
+## Product
+- [Home](https://meghvault.cloud/): Product overview, features and import demonstration.
+- [App](https://app.meghvault.cloud/auth): Sign in or get started.
+
+## Legal
+- [Privacy Policy](https://app.meghvault.cloud/privacy): Privacy information.
+- [Terms of Service](https://app.meghvault.cloud/terms): Service terms.

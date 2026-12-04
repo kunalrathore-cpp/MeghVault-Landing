@@ -25,7 +25,7 @@ function fixture(fetch) {
 test('valid User and Admin sessions show Dashboard and send cookies only to the API', async () => {
   for (const role of ['User', 'Admin']) {
     const f = fixture(async (url, options) => {
-      assert.equal(url, 'https://api.meghvault.cloud/api/user/session');
+      assert.equal(url, 'https://api.meghvault.cloud/api/user/session-status');
       assert.equal(options.credentials, 'include');
       assert.equal(options.cache, 'no-store');
       assert.ok(options.signal);

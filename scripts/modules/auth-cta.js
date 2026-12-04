@@ -1,7 +1,7 @@
 /* Check the API session without reading or exposing its HttpOnly cookie. */
 (() => {
   const app = (window.MeghVault = window.MeghVault || {});
-  const SESSION_URL = 'https://api.meghvault.cloud/api/user/session';
+  const SESSION_URL = 'https://api.meghvault.cloud/api/user/session-status';
   const DASHBOARD_URL = 'https://app.meghvault.cloud/';
   const SIGN_IN_URL = 'https://app.meghvault.cloud/auth';
   let link = null;
